@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: emotion-api
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: FLASK_ENV
+        value: production
+    healthCheckPath: /health

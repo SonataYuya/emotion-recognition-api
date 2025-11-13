@@ -1,0 +1,14 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/emotion-api', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/emotion-api']
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'emotion-api'
+      - '--image=gcr.io/$PROJECT_ID/emotion-api'
+      - '--platform=managed'
+      - '--region=asia-southeast1'
+      - '--allow-unauthenticated'
